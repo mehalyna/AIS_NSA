@@ -25,6 +25,41 @@ Style: white background, default Matplotlib colors (euclidean = blue circles, ma
 ## F06_budget_rosi
 **Caption.** Left: mean net benefit (absolute, horizon N = 16,467) by security budget B. Right: mean ROSI (%) = 100 · net benefit / security cost. Scenario D: p = 0.05, β = 0.1, c_fp = 1, c_fn = 10, c_tp = 1, c_detector = 5, 10 seeds (42–51), ±1 SD. Budgets are shown as evenly spaced categories (250, 500, 1000, 2000, 4000), not on a numeric axis. ROSI is undefined at B = 250 because the security cost is zero; that point is omitted from the right panel rather than plotted as zero. Source: `tables/T06_budget_rosi.csv`.
 
+## F07_detection_behavior
+
+**Purpose.** Shows how the false positive rate and the alert rate of economically optimized detectors change as the misclassification cost ratio c_fn / c_fp increases. It is the empirical support for finding F01.1 (cost-ratio sensitivity): the FPR jump between ratios 2 and 5, and the alert rate approaching, but not reaching, 100% at high ratios.
+
+**Source files.** `NSA_MM/results/sensitivity_results.csv` (64 rows: 2 metrics × 8 ratios × 4 detector counts). It is read directly, not via a publication table, because the tables do not carry the confusion counts. `NSA_MM/results/sensitivity_summary.csv` is used only as a cross-check in the tests.
+
+**Columns used.** `metric`, `cost_ratio`, `c_fp`, `n_detectors`, `radius`, `validation_cost`, `tn`, `fp`, `fn`, `tp`.
+
+**Selection.** For each (cost ratio, metric), the configuration with the lowest validation cost is chosen. Ties go to the smaller detector count. Test columns are not used for selection. Rows with c_fp ≠ 1 are excluded. The sensitivity run selected m = 200 in all 16 groups.
+
+**Metric definitions.**
+- False positive rate (%) = 100 · FP / (TN + FP): share of normal test samples flagged as attacks.
+- Alert rate (%) = 100 · (TP + FP) / N, with N = 16,467: share of all test samples flagged as positive. It is not the FPR and not recall.
+
+**Plotted values** (seed 42, single split, validation-selected m = 200; FPR and alert rate in %):
+
+| c_fn / c_fp | Euclidean FPR | Euclidean alert | Mahalanobis FPR | Mahalanobis alert |
+|---|---|---|---|---|
+| 0.5 | 15.6 | 42.8 | 13.0 | 39.4 |
+| 1 | 19.8 | 47.3 | 20.5 | 48.1 |
+| 2 | 30.5 | 56.0 | 33.1 | 57.4 |
+| 5 | 87.7 | 94.0 | 90.3 | 95.5 |
+| 10 | 92.0 | 96.3 | 91.7 | 96.2 |
+| 25 | 94.8 | 97.6 | 93.5 | 97.0 |
+| 50 | 94.8 | 97.6 | 93.5 | 97.0 |
+| 100 | 96.3 | 98.3 | 96.2 | 98.3 |
+
+**Scope.** This figure shows one experimental split (random seed 42). It does not aggregate across the ten repeated seeds used elsewhere, and it has no error bars. Ratios 0.5–100 are the only points shown; no interpolation is drawn. The transition between ratios 2 and 5 is not located more precisely: the grid has no points between them, so the figure does not identify a critical threshold.
+
+**Limitations visible in the data.** At ratios 25 and 50 the selected configurations are identical (same radius, same counts), so the two points coincide. The alert rate approaches 100% but never reaches it; at ratio 100 it is 98.3% (Euclidean) and 98.3% (Mahalanobis), not an always-positive classifier.
+
+**Suggested caption.** "Effect of misclassification cost asymmetry on the false positive rate and alert rate of economically optimized AIS detectors." (Left: FPR, FP/(TN+FP). Right: alert rate, (TP+FP)/N. Seed 42, single split, validation-selected detector count m = 200, no capacity or budget constraint, c_fp = 1, c_tp = 0, no detector operating cost; log-scaled cost ratio axis.)
+
+**Reproduction.** `python build_figures.py` writes `F07_detection_behavior.{pdf,svg,png}`. The data path is `NSA_MM/results/sensitivity_results.csv`. `python -m pytest test_build_figures.py` checks selection, rates, axis configuration, output formats, and agreement with `sensitivity_summary.csv`.
+
 ## Rendering notes
 - Figures use constrained layout; no manual positioning is needed.
 - F04 and F05 legends are placed in empty regions of the plot to avoid covering points.

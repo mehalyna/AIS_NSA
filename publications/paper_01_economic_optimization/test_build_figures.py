@@ -168,3 +168,120 @@ def test_png_dpi_is_300(tmp_path):
     img = imread(png)
     # 7.0 x 3.0 inch at 300 dpi -> width 2100 px
     assert img.shape[1] == pytest.approx(2100, abs=2)
+
+
+# ------------------------------------------------------------ F07 detection behavior
+
+SENS_RESULTS_PRESENT = (bf.RESULTS_DIR / bf.SENSITIVITY_FULL).exists()
+needs_sensitivity = pytest.mark.skipif(not SENS_RESULTS_PRESENT,
+                                       reason="sensitivity results not present")
+
+
+def _sens_frame():
+    rows = []
+    # Two candidate configurations per (ratio, metric): the validation-cheaper one
+    # must be chosen even though the other is better on test.
+    for ratio in bf.SENSITIVITY_RATIOS:
+        for metric in ("euclidean", "mahalanobis"):
+            rows.append({"c_fp": 1.0, "c_fn": ratio, "cost_ratio": ratio, "metric": metric,
+                         "n_detectors": 50, "radius": 1.0, "validation_cost": 100.0,
+                         "tn": 60, "fp": 40, "fn": 10, "tp": 90})
+            rows.append({"c_fp": 1.0, "c_fn": ratio, "cost_ratio": ratio, "metric": metric,
+                         "n_detectors": 200, "radius": 2.0, "validation_cost": 150.0,
+                         "tn": 90, "fp": 10, "fn": 50, "tp": 50})
+    return pd.DataFrame(rows)
+
+
+def test_detection_selection_is_validation_based():
+    sel = bf.select_detection_configurations(_sens_frame())
+    assert (sel["n_detectors"] == 50).all()  # cheaper on validation, not on test
+
+
+def test_detection_selection_covers_all_ratios_and_metrics_once():
+    sel = bf.select_detection_configurations(_sens_frame())
+    assert len(sel) == 16
+    assert not sel.duplicated(["cost_ratio", "metric"]).any()
+    assert sorted(sel["cost_ratio"].unique()) == list(bf.SENSITIVITY_RATIOS)
+    assert set(sel["metric"]) == {"euclidean", "mahalanobis"}
+
+
+def test_detection_rates_are_percentages_with_defined_denominators():
+    sel = bf.select_detection_configurations(_sens_frame())
+    row = sel.iloc[0]
+    # Row 0 is (ratio 0.5, euclidean, m=50): TN=60, FP=40, FN=10, TP=90, N=200.
+    # FPR = FP/(TN+FP) = 40/100 ; alert = (TP+FP)/N = 130/200 = 65%.
+    assert row["fpr_pct"] == pytest.approx(40.0)
+    assert row["alert_rate_pct"] == pytest.approx(65.0)
+    assert row["n"] == 200
+
+
+def test_detection_selection_excludes_rows_outside_c_fp_one():
+    # Row 0 (ratio 0.5, euclidean, m=50) is moved to c_fp=2 and must be ignored, so
+    # the only remaining candidate for that group is m=200.
+    frame = _sens_frame()
+    frame.loc[0, "c_fp"] = 2.0
+    sel = bf.select_detection_configurations(frame)
+    assert len(sel) == 16
+    row = sel[(sel["cost_ratio"] == 0.5) & (sel["metric"] == "euclidean")].iloc[0]
+    assert row["n_detectors"] == 200
+
+
+def test_detection_figure_has_log_axis_eight_ticks_and_ylim():
+    sel = bf.select_detection_configurations(_sens_frame())
+    fig = bf.fig_detection_behavior(sel)
+    assert len(fig.axes) == 2
+    for ax in fig.axes:
+        assert ax.get_xscale() == "log"
+        assert list(ax.get_xticks()) == list(bf.SENSITIVITY_RATIOS)
+        assert ax.get_ylim() == (0, 100)
+    plt.close(fig)
+
+
+def test_detection_figure_writes_three_formats(tmp_path):
+    sel = bf.select_detection_configurations(_sens_frame())
+    paths = bf.save_figure(bf.fig_detection_behavior(sel), "F07_detection_behavior", tmp_path)
+    assert {p.suffix for p in paths} == {".pdf", ".svg", ".png"}
+    assert (tmp_path / "F07_detection_behavior.pdf").read_bytes()[:4] == b"%PDF"
+
+
+@needs_sensitivity
+def test_real_sensitivity_grid_has_expected_structure():
+    full = bf.load_sensitivity_full()
+    d = full[full["c_fp"] == 1.0]
+    assert set(d["metric"]) == {"euclidean", "mahalanobis"}
+    assert sorted(d["cost_ratio"].unique()) == list(bf.SENSITIVITY_RATIOS)
+    assert not d.duplicated(["metric", "cost_ratio", "n_detectors"]).any()
+    assert (d["tn"] + d["fp"] + d["fn"] + d["tp"] == 16467).all()
+
+
+@needs_sensitivity
+def test_real_selection_matches_reported_summary():
+    sel = bf.select_detection_configurations(bf.load_sensitivity_full())
+    summ = pd.read_csv(bf.RESULTS_DIR / bf.SENSITIVITY_SUMMARY, encoding="utf-8-sig")
+    merged = sel.merge(summ, on=["cost_ratio", "metric"], suffixes=("", "_s"))
+    assert len(merged) == 16
+    assert (merged["n_detectors"] == merged["n_detectors_s"]).all()
+    assert np.allclose(merged["radius"], merged["radius_s"], atol=1e-9)
+    assert np.allclose(merged["fpr_pct"], 100 * merged["fpr"], atol=1e-6)
+    assert np.allclose(merged["alert_rate_pct"], 100 * merged["alert_rate"], atol=1e-6)
+
+
+@needs_sensitivity
+def test_alert_rate_matches_positive_fraction_not_fpr_or_recall():
+    sel = bf.select_detection_configurations(bf.load_sensitivity_full())
+    assert np.allclose(sel["alert_rate_pct"], 100 * (sel["tp"] + sel["fp"]) / sel["n"])
+    assert not np.allclose(sel["alert_rate_pct"], sel["fpr_pct"])
+
+
+def test_sensitivity_seed_matches_experiment_default():
+    nsa_mm = bf.HERE.parents[1] / "NSA_MM"
+    if not (nsa_mm / "baseline_experiment.py").exists():
+        pytest.skip("NSA_MM modules not present")
+    sys.path.insert(0, str(nsa_mm))
+    try:
+        import baseline_experiment
+    except ImportError as exc:  # missing optional dependency in this environment
+        pytest.skip(f"baseline_experiment not importable: {exc}")
+    finally:
+        sys.path.remove(str(nsa_mm))
+    assert bf.SENSITIVITY_SEED == baseline_experiment.RANDOM_STATE == 42

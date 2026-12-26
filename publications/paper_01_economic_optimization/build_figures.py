@@ -19,6 +19,7 @@ import matplotlib
 matplotlib.use("Agg")
 
 import matplotlib.patches  # noqa: E402
+import matplotlib.ticker  # noqa: E402
 import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
@@ -34,6 +35,11 @@ METRIC_STYLE = {
 }
 BENCH_LABEL = {"F1": "F1-optimal radius", "best_trivial": "Best trivial strategy"}
 BENCH_LINESTYLE = {"F1": "-", "best_trivial": "--"}
+RESULTS_DIR = HERE.parents[1] / "NSA_MM" / "results"
+SENSITIVITY_FULL = "sensitivity_results.csv"
+SENSITIVITY_SUMMARY = "sensitivity_summary.csv"
+SENSITIVITY_RATIOS = (0.5, 1.0, 2.0, 5.0, 10.0, 25.0, 50.0, 100.0)
+SENSITIVITY_SEED = 42  # RANDOM_STATE in baseline_experiment.py, used by the sensitivity run
 FIGURE_NAMES = (
     "F01_framework",
     "F02_economic_savings",
@@ -41,6 +47,7 @@ FIGURE_NAMES = (
     "F04_prevalence",
     "F05_break_even",
     "F06_budget_rosi",
+    "F07_detection_behavior",
 )
 
 
@@ -242,6 +249,68 @@ def fig_budget(bud: pd.DataFrame):
     return fig
 
 
+def load_sensitivity_full(results_dir: Path = RESULTS_DIR) -> pd.DataFrame:
+    """Raw sensitivity grid (one row per metric, cost ratio and detector count).
+
+    Read directly because the publication tables do not carry FP/TN/FN/TP counts.
+    """
+    return pd.read_csv(results_dir / SENSITIVITY_FULL, encoding="utf-8-sig")
+
+
+def select_detection_configurations(full: pd.DataFrame) -> pd.DataFrame:
+    """Validation-selected configuration per (cost ratio, metric).
+
+    Lowest validation cost wins; ties go to the smaller detector count, as in
+    sensitivity_experiment.select_best_configurations. Test columns are not used.
+    FPR and alert rate are recomputed from the confusion counts:
+      FPR        = FP / (TN + FP)          (share of normal samples flagged)
+      alert rate = (TP + FP) / N           (share of all samples flagged positive)
+    """
+    d = full[full["c_fp"].astype(float) == 1.0]
+    ordered = d.sort_values(["cost_ratio", "metric", "validation_cost", "n_detectors"],
+                            kind="mergesort")
+    best = ordered.groupby(["cost_ratio", "metric"], as_index=False, sort=False).head(1)
+    n = best["tn"] + best["fp"] + best["fn"] + best["tp"]
+    out = pd.DataFrame({
+        "cost_ratio": best["cost_ratio"].astype(float).to_numpy(),
+        "metric": best["metric"].to_numpy(),
+        "n_detectors": best["n_detectors"].astype(int).to_numpy(),
+        "radius": best["radius"].astype(float).to_numpy(),
+        "validation_cost": best["validation_cost"].astype(float).to_numpy(),
+        "tn": best["tn"].astype(int).to_numpy(),
+        "fp": best["fp"].astype(int).to_numpy(),
+        "fn": best["fn"].astype(int).to_numpy(),
+        "tp": best["tp"].astype(int).to_numpy(),
+        "n": n.astype(int).to_numpy(),
+    })
+    out["fpr_pct"] = 100.0 * out["fp"] / (out["tn"] + out["fp"])
+    out["alert_rate_pct"] = 100.0 * (out["tp"] + out["fp"]) / out["n"]
+    return out.sort_values(["metric", "cost_ratio"]).reset_index(drop=True)
+
+
+def fig_detection_behavior(sel: pd.DataFrame):
+    fig, axes = plt.subplots(1, 2, figsize=(7.0, 3.0), sharex=True)
+    specs = (
+        (axes[0], "fpr_pct", "False positive rate", "False positive rate (%)", "upper left"),
+        (axes[1], "alert_rate_pct", "Alert rate", "Alert rate (%)", "lower right"),
+    )
+    for ax, col, title, ylabel, legend_loc in specs:
+        for metric, st in METRIC_STYLE.items():
+            d = sel[sel["metric"] == metric].sort_values("cost_ratio")
+            ax.plot(d["cost_ratio"], d[col], color=st["color"], marker=st["marker"],
+                    linestyle="-", label=st["label"])
+        ax.set_xscale("log")
+        ax.set_xticks(list(SENSITIVITY_RATIOS))
+        ax.set_xticklabels([f"{r:g}" for r in SENSITIVITY_RATIOS], fontsize=7)
+        ax.xaxis.set_minor_formatter(matplotlib.ticker.NullFormatter())
+        ax.set_ylim(0, 100)
+        ax.set_title(title)
+        ax.set_ylabel(ylabel)
+        ax.set_xlabel("Cost ratio c_fn / c_fp (log scale)")
+        ax.legend(loc=legend_loc, frameon=False)
+    return fig
+
+
 # ------------------------------------------------------------ output
 
 def save_figure(fig, stem: str, figures_dir: Path = FIGURES_DIR) -> list[Path]:
@@ -255,12 +324,16 @@ def save_figure(fig, stem: str, figures_dir: Path = FIGURES_DIR) -> list[Path]:
     return paths
 
 
-def build_all(tables_dir: Path = TABLES_DIR, figures_dir: Path = FIGURES_DIR) -> list[Path]:
+def build_all(tables_dir: Path = TABLES_DIR, figures_dir: Path = FIGURES_DIR,
+              results_dir: Path = RESULTS_DIR) -> list[Path]:
     _style()
     t = load_tables(tables_dir)
     mids, bound = select_break_even(t["T05_break_even"])
     marg = {m: select_marginals(t["T03a_marginal_returns"], m) for m in METRIC_STYLE}
+    detection = select_detection_configurations(load_sensitivity_full(results_dir))
     written = []
+    written += save_figure(fig_detection_behavior(detection), "F07_detection_behavior",
+                           figures_dir)
     written += save_figure(fig_framework(), "F01_framework", figures_dir)
     written += save_figure(fig_savings(select_savings(t["T02_economic_optimization"])),
                            "F02_economic_savings", figures_dir)
