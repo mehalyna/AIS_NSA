@@ -42,11 +42,13 @@ F-identifiers are the publication labels from the study brief. The repository do
 - **Limits.** Interval values are 10-seed means. The decline is descriptive; no curve was fitted. Correction: the earlier draft reported only euclidean values as derived from means of costs; the values above are paired per-seed marginals and both metrics are now reported.
 
 ### F04 — Detector count at the cost optimum
-- **Claim.** On the single split at c_fn=10, the validation-selected detector count is m=200 for both metrics, and m=200 also has the lowest test cost. Neither extreme of the grid (m=50, m=500) is optimal.
+- **Claim (corrected).** The cost-optimal detector scale depends on operating costs. Adding a per-detector cost (c_detector=10 relative to 0) reduces the selected detector count in 7 of 10 seeds for both metrics (scenario A, capacity β=0.1). Recall falls in 6 of 10 seeds, so the reduction is not free in detection quality.
+- **Separate single-split observation (not a general claim).** At c_fn=10 and c_detector=0 on seed 42, the validation-selected detector count is m=200 for both metrics, and m=200 also has the lowest test cost. Neither extreme of the grid (m=50, m=500) is optimal here. This does not transfer to other seeds or cost settings.
 - **Evidence (`economic_results.csv`; validation cost, the selection criterion).** Euclidean: m=50 → 7,161; 100 → 7,200; 200 → 6,917; 500 → 7,106. Mahalanobis: 50 → 7,193; 100 → 7,286; 200 → 6,900; 500 → 7,144. Lowest validation cost at m=200 for both metrics.
 - **Evidence (`economic_results.csv`; test cost, reported for evaluation).** Euclidean: 7,200; 7,192; 6,975; 7,198. Mahalanobis: 7,362; 7,288; 6,955; 7,229. Lowest at m=200 for both metrics.
 - **Evidence (`sensitivity_summary.csv`).** m=200 is the validation-selected count in all 16 (ratio, metric) rows.
-- **Source.** `economic_experiment`; `sensitivity_experiment`; summarized in `tables/` via `build_tables.py`.
+- **Evidence (`tables/T03b_detector_scale.csv`, scenario A, seeds 42–51, c_detector 0 → 10).** Detector-count reduction in 7/10 seeds for euclidean and 7/10 for mahalanobis. Test recall change (c_detector 10 minus 0): mean −0.0026 (euclidean) and −0.0031 (mahalanobis); recall fell in 6/10 seeds for both metrics.
+- **Source.** `economic_experiment`; `sensitivity_experiment`; `extended_robustness_experiment` (scenario A); summarized in `tables/` via `build_tables.py`.
 - **Limits.** The grid has four values, so "optimal" means best within this grid. Single split; the 10-seed robustness runs do not test m. Differences between neighbouring m values were not tested across seeds.
 
 ---
