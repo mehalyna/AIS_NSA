@@ -1,0 +1,15 @@
+section,metric,c_fn,benchmark,prevalence,beta_low,beta_high,budget,quantity,n,mean,sd,min,max,count,count_rule,unit,denominator
+prevalence_savings,euclidean,,,0.001,,,,relative_savings_pct,10,-136.65276670445542,1.7692515243729188,-139.08369479533445,-134.3587692411269,0,seeds with relative savings > 0,percent,best trivial test cost (per seed)
+prevalence_savings,euclidean,,,0.01,,,,relative_savings_pct,10,3.558210723698352,0.7760815279683181,2.425786399075952,4.512389286290941,10,seeds with relative savings > 0,percent,best trivial test cost (per seed)
+prevalence_savings,euclidean,,,0.05,,,,relative_savings_pct,10,25.92516879276409,3.6449216198819006,21.779733274139723,31.624695519392397,10,seeds with relative savings > 0,percent,best trivial test cost (per seed)
+prevalence_savings,euclidean,,,0.1,,,,relative_savings_pct,10,33.06891774036933,3.1970028354182856,29.244908755950615,39.15040625218008,10,seeds with relative savings > 0,percent,best trivial test cost (per seed)
+prevalence_savings,euclidean,,,0.25,,,,relative_savings_pct,10,26.85986262750142,1.672006967508032,25.24527105367257,29.881142002375782,10,seeds with relative savings > 0,percent,best trivial test cost (per seed)
+prevalence_savings,euclidean,,,0.55,,,,relative_savings_pct,10,16.18707051141126,0.4743021479165019,15.058693428331406,16.65569078814448,10,seeds with relative savings > 0,percent,best trivial test cost (per seed)
+max_savings_frequency,euclidean,,,0.1,,,,argmax_prevalence_equals_0.1,10,1.0,,,,10,seeds whose maximum-savings prevalence is 0.1,fraction of seeds,seeds
+prevalence_savings,mahalanobis,,,0.001,,,,relative_savings_pct,10,-138.36807717098242,1.798080855864026,-142.48859718862883,-136.9396559732323,0,seeds with relative savings > 0,percent,best trivial test cost (per seed)
+prevalence_savings,mahalanobis,,,0.01,,,,relative_savings_pct,10,4.0529177694448855,0.4956553223568934,3.5646648385609656,4.975920982760756,10,seeds with relative savings > 0,percent,best trivial test cost (per seed)
+prevalence_savings,mahalanobis,,,0.05,,,,relative_savings_pct,10,27.84421096126768,3.800102685603707,24.555076887301798,33.711196793465824,10,seeds with relative savings > 0,percent,best trivial test cost (per seed)
+prevalence_savings,mahalanobis,,,0.1,,,,relative_savings_pct,10,34.3010366872631,2.47573267883117,31.77695157990552,38.90180501473284,10,seeds with relative savings > 0,percent,best trivial test cost (per seed)
+prevalence_savings,mahalanobis,,,0.25,,,,relative_savings_pct,10,27.37385516848161,1.4379738994085718,25.925716291124168,30.252880024725897,10,seeds with relative savings > 0,percent,best trivial test cost (per seed)
+prevalence_savings,mahalanobis,,,0.55,,,,relative_savings_pct,10,16.187728951216055,0.45951250001286115,15.067513882883643,16.604954608749413,10,seeds with relative savings > 0,percent,best trivial test cost (per seed)
+max_savings_frequency,mahalanobis,,,0.1,,,,argmax_prevalence_equals_0.1,10,1.0,,,,10,seeds whose maximum-savings prevalence is 0.1,fraction of seeds,seeds

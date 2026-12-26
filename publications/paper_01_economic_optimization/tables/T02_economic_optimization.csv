@@ -1,0 +1,23 @@
+section,metric,c_fn,benchmark,prevalence,beta_low,beta_high,budget,quantity,n,mean,sd,min,max,count,count_rule,unit,denominator
+relative_savings,euclidean,1.0,F1,,,,,relative_savings_pct,10,2.589419608895557,2.487852756209777,0.0,7.183037646040675,9,seeds with savings > 0,percent,F1 test cost (per seed)
+relative_savings,euclidean,1.0,best_trivial,,,,,relative_savings_pct,10,44.82432432432432,3.1669902311850793,40.027027027027025,48.32432432432432,10,seeds with savings > 0,percent,best trivial test cost (per seed)
+relative_savings,euclidean,10.0,F1,,,,,relative_savings_pct,10,71.58586715518807,1.9034292579796712,67.93974302171023,74.5613721636591,10,seeds with savings > 0,percent,F1 test cost (per seed)
+relative_savings,euclidean,10.0,best_trivial,,,,,relative_savings_pct,10,4.178378378378378,1.2746522081592604,2.2162162162162162,6.4324324324324325,10,seeds with savings > 0,percent,best trivial test cost (per seed)
+relative_savings,euclidean,100.0,F1,,,,,relative_savings_pct,10,96.88573873409868,0.2636913822801311,96.47338263382144,97.29255669521031,10,seeds with savings > 0,percent,F1 test cost (per seed)
+relative_savings,euclidean,100.0,best_trivial,,,,,relative_savings_pct,10,2.3121621621621626,1.2832296891795907,-0.5,3.8783783783783785,9,seeds with savings > 0,percent,best trivial test cost (per seed)
+relative_savings,mahalanobis,1.0,F1,,,,,relative_savings_pct,10,1.4131445344240166,1.5908239748532722,-0.8774193548387097,3.6338546458141674,8,seeds with savings > 0,percent,F1 test cost (per seed)
+relative_savings,mahalanobis,1.0,best_trivial,,,,,relative_savings_pct,10,47.214864864864865,3.5432012673805464,42.891891891891895,52.13513513513514,10,seeds with savings > 0,percent,best trivial test cost (per seed)
+relative_savings,mahalanobis,10.0,F1,,,,,relative_savings_pct,10,71.5406140345714,1.6766230891667504,68.92598727225176,74.05391768182801,10,seeds with savings > 0,percent,F1 test cost (per seed)
+relative_savings,mahalanobis,10.0,best_trivial,,,,,relative_savings_pct,10,3.4594594594594597,1.329202879099846,2.027027027027027,6.013513513513513,10,seeds with savings > 0,percent,best trivial test cost (per seed)
+relative_savings,mahalanobis,100.0,F1,,,,,relative_savings_pct,10,96.93575635657653,0.232589848112073,96.5300394651136,97.24648302331555,10,seeds with savings > 0,percent,F1 test cost (per seed)
+relative_savings,mahalanobis,100.0,best_trivial,,,,,relative_savings_pct,10,2.2202702702702704,0.7055282186877162,1.1081081081081081,3.054054054054054,10,seeds with savings > 0,percent,best trivial test cost (per seed)
+monotonicity,euclidean,,F1,,,,,seeds_strictly_increasing_with_c_fn,10,,,,,10,seeds with savings(1) < savings(10) < savings(100),count,seeds
+monotonicity,euclidean,,best_trivial,,,,,seeds_strictly_increasing_with_c_fn,10,,,,,0,seeds with savings(1) < savings(10) < savings(100),count,seeds
+monotonicity,mahalanobis,,F1,,,,,seeds_strictly_increasing_with_c_fn,10,,,,,10,seeds with savings(1) < savings(10) < savings(100),count,seeds
+monotonicity,mahalanobis,,best_trivial,,,,,seeds_strictly_increasing_with_c_fn,10,,,,,0,seeds with savings(1) < savings(10) < savings(100),count,seeds
+paired_metric_difference,euclidean_minus_mahalanobis,1.0,,,,,,econ_test_cost_difference,10,176.9,116.87357842272706,25.0,310.0,0,seeds where euclidean is cheaper (diff < 0),absolute cost,absolute test cost over test split
+paired_metric_difference,euclidean_minus_mahalanobis,1.0,,,,,,ties,10,,,,,0,seeds with equal cost,count,seeds
+paired_metric_difference,euclidean_minus_mahalanobis,10.0,,,,,,econ_test_cost_difference,10,-53.2,53.115806394037634,-114.0,22.0,7,seeds where euclidean is cheaper (diff < 0),absolute cost,absolute test cost over test split
+paired_metric_difference,euclidean_minus_mahalanobis,10.0,,,,,,ties,10,,,,,0,seeds with equal cost,count,seeds
+paired_metric_difference,euclidean_minus_mahalanobis,100.0,,,,,,econ_test_cost_difference,10,-6.8,101.599212595374,-132.0,251.0,7,seeds where euclidean is cheaper (diff < 0),absolute cost,absolute test cost over test split
+paired_metric_difference,euclidean_minus_mahalanobis,100.0,,,,,,ties,10,,,,,1,seeds with equal cost,count,seeds

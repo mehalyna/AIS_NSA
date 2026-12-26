@@ -1,0 +1,5 @@
+section,metric,c_fn,benchmark,prevalence,beta_low,beta_high,budget,quantity,n,mean,sd,min,max,count,count_rule,unit,denominator
+detector_reduction,euclidean,10.0,,,,,,reduction_frequency,10,0.7,,,,7,seeds with selected_m(c_d=10) < selected_m(c_d=0),fraction of seeds,"seeds (scenario A, reserve/capacity beta=0.1)"
+recall_change,euclidean,10.0,,,,,,test_recall_change_cd10_minus_cd0,10,-0.0025918164773353737,0.004515237398468956,-0.009595235469284202,0.005293923017536173,6,seeds with recall decrease (diff < 0),fraction (recall units),test positives
+detector_reduction,mahalanobis,10.0,,,,,,reduction_frequency,10,0.7,,,,7,seeds with selected_m(c_d=10) < selected_m(c_d=0),fraction of seeds,"seeds (scenario A, reserve/capacity beta=0.1)"
+recall_change,mahalanobis,10.0,,,,,,test_recall_change_cd10_minus_cd0,10,-0.0030991507665159347,0.005620694881764857,-0.013124517480974873,0.006617403771920105,6,seeds with recall decrease (diff < 0),fraction (recall units),test positives

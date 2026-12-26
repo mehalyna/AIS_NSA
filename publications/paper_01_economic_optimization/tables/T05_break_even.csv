@@ -1,0 +1,17 @@
+section,metric,c_fn,benchmark,prevalence,beta_low,beta_high,budget,quantity,n,mean,sd,min,max,count,count_rule,unit,denominator
+break_even,euclidean,,,,,,,validation_midpoint,10,0.00827,0.0003705851229249944,0.0076500000000000005,0.00895,10.0,seeds with a finite midpoint,prevalence (fraction of rows that are attacks),"prevalence grid 0.0005-0.02, step 0.0001"
+break_even,euclidean,,,,,,,test_midpoint,10,0.008280000000000001,0.00036530048514126607,0.0076500000000000005,0.00875,10.0,seeds with a finite midpoint,prevalence (fraction of rows that are attacks),"prevalence grid 0.0005-0.02, step 0.0001"
+break_even,euclidean,,,,,,,crossing_counts,10,1.0,,1.0,1.0,10.0,seeds with exactly one validation crossing (test crossings: see next row),crossings per seed,seeds
+break_even,euclidean,,,,,,,test_crossing_counts,10,1.0,,1.0,1.0,10.0,seeds with exactly one test crossing,crossings per seed,seeds
+break_even,euclidean,,,,,,,theoretical_lower_bound,1,0.0016868754343704244,,,,,,prevalence,"c_detector*m_min/N / (c_fn - c_tp), m_min=50, N=16467, c_detector=5, c_fn=10, c_tp=1"
+break_even,euclidean,,,,,,,empirical_to_theoretical_ratio_validation,10,4.90255524,0.21968730789141191,4.5350118,5.3056674,,,ratio (per-seed midpoint / bound),bound from theoretical_lower_bound
+break_even,mahalanobis,,,,,,,validation_midpoint,10,0.008060000000000001,0.0004148627617792553,0.00745,0.00885,10.0,seeds with a finite midpoint,prevalence (fraction of rows that are attacks),"prevalence grid 0.0005-0.02, step 0.0001"
+break_even,mahalanobis,,,,,,,test_midpoint,10,0.008020000000000003,0.0002213594362117869,0.00775,0.00825,10.0,seeds with a finite midpoint,prevalence (fraction of rows that are attacks),"prevalence grid 0.0005-0.02, step 0.0001"
+break_even,mahalanobis,,,,,,,crossing_counts,10,1.0,,1.0,1.0,10.0,seeds with exactly one validation crossing (test crossings: see next row),crossings per seed,seeds
+break_even,mahalanobis,,,,,,,test_crossing_counts,10,1.0,,1.0,1.0,10.0,seeds with exactly one test crossing,crossings per seed,seeds
+break_even,mahalanobis,,,,,,,theoretical_lower_bound,1,0.0016868754343704244,,,,,,prevalence,"c_detector*m_min/N / (c_fn - c_tp), m_min=50, N=16467, c_detector=5, c_fn=10, c_tp=1"
+break_even,mahalanobis,,,,,,,empirical_to_theoretical_ratio_validation,10,4.778064720000001,0.2459356235358838,4.4164494,5.2463862,,,ratio (per-seed midpoint / bound),bound from theoretical_lower_bound
+F07.3,euclidean,,,,,,,prevalence_points_sign_identical_across_beta,196,,,,,196.0,prevalence points where sign(validation_savings) is equal for all betas,count,prevalence grid points (selected m)
+F07.3,euclidean,,,,0.1,,,max_expected_alert_rate_in_window,48,0.00416819239430784,,,0.004338273766763344,0.0,rows in window with capacity_violation == 1,alert rate (fraction of test rows),window prevalence 0.0075-0.009; smallest beta 0.1
+F07.3,mahalanobis,,,,,,,prevalence_points_sign_identical_across_beta,196,,,,,196.0,prevalence points where sign(validation_savings) is equal for all betas,count,prevalence grid points (selected m)
+F07.3,mahalanobis,,,,0.1,,,max_expected_alert_rate_in_window,48,0.0034798931825837085,,,0.003648826960852989,0.0,rows in window with capacity_violation == 1,alert rate (fraction of test rows),window prevalence 0.0075-0.009; smallest beta 0.1

@@ -1,0 +1,13 @@
+parameter,value,unit,source,note
+c_fp,1.0,absolute cost per FP,break_even_results.csv,
+c_fn,"1.0,10.0,100.0",absolute cost per FN,robustness_results.csv,robustness grid
+c_tp,1.0,absolute cost per TP,break_even_results.csv,
+c_detector,5.0,cost per detector,break_even_results.csv,
+horizon_N,16467,rows,break_even_results.csv,
+beta_grid,"0.1,0.2,0.4,0.6,0.8,1.0",alert-rate limit (fraction of test rows),robustness_results.csv,
+detector_counts,"50,100,200,500",detectors,break_even_results.csv,
+seeds,42-51,seeds,robustness_results.csv,10 seeds
+metrics,"euclidean,mahalanobis",,robustness_results.csv,
+m_min_for_bound,50,detectors,break_even_results.csv,"smallest detector count in the grid, used in the bound"
+prevalence_grid,0.0005-0.02 step 0.0001,fraction attack,break_even_results.csv,
+dataset_sha256,734fe6642edf758f7c94d7d9149426b49d202fe8e7bf0bef47392489c3c0a559,,UNSW_NB15.csv,hashed from input file; only non-CSV input read

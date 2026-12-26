@@ -35,6 +35,21 @@ Do not compare values across these conventions without rescaling.
 | F08 | `budget_experiment`; `extended_robustness_experiment` | `budget_summary.csv`; `extended_robustness_summary.csv` | prevalence 0.05; `net_benefit`, `rosi` | B ∈ {250…4000}; β=0.1 |
 | F09 | `extended_robustness_experiment` | `extended_robustness_summary.csv` | scenario `D`; `net_benefit` mean | B ∈ {250…4000} |
 
+## Publication tables (generated)
+
+`build_tables.py` reads the CSVs above and writes `tables/T01`–`T06`. See [tables/README.md](tables/README.md) for filters, denominators and SD convention.
+
+| Table | Findings | Source CSV | Filter |
+|---|---|---|---|
+| T02_economic_optimization | F01, F01.1, F05 | `robustness_results.csv` | β=1; c_fn ∈ {1, 10, 100} |
+| T03a_marginal_returns | F02 | `robustness_results.csv` | c_fn=10; all β intervals |
+| T03b_detector_scale | F04 (scale), detector-count reduction | `extended_robustness_results.csv` | scenario A; c_detector ∈ {0, 10} |
+| T04_prevalence | F06 | `extended_robustness_results.csv` | scenario B, B_max |
+| T05_break_even | F07, F07.1, F07.2, F07.3 | `extended_robustness_results.csv` (C); `break_even_results.csv` | scenario C; selected = 1 |
+| T06_budget_rosi | F08, F09 | `extended_robustness_results.csv` | scenario D |
+
+Note: T03b reports the detector-count reduction at c_detector=10 relative to c_detector=0 (7/10 seeds for each metric), and the recall change. It does not cover the economic cost ranking of m.
+
 ## Notes on filters and selection
 - Core single-split tables (`economic`, `sensitivity`, `prevalence`, `break_even`, `budget`) use seed 42.
 - The 10-seed tables (`robustness`, `extended_robustness`) use seeds 42–51; each seed refits the split and detectors independently.

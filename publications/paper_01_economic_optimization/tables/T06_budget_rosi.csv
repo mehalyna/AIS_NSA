@@ -1,0 +1,35 @@
+section,metric,c_fn,benchmark,prevalence,beta_low,beta_high,budget,quantity,n,mean,sd,min,max,count,count_rule,unit,denominator
+budget_scenario,euclidean,,,,,,250.0,net_benefit,10,0.0,0.0,0.0,0.0,0,seeds where the configuration is deployed,absolute net benefit over horizon N=16467,baseline_loss - total_cost
+budget_scenario,euclidean,,,,,,250.0,rosi,0,,,,,0,defined ROSI rows (security_cost > 0); undefined rows excluded,percent,100 * net_benefit / security_cost
+budget_scenario,euclidean,,,,,,250.0,budget_violation_frequency,10,0.0,,,,0,seeds with security cost above budget on test,fraction of seeds,seeds
+budget_scenario,euclidean,,,,,,500.0,net_benefit,10,1428.864417752378,40.14486820328988,1347.972544913392,1481.9497310077522,10,seeds where the configuration is deployed,absolute net benefit over horizon N=16467,baseline_loss - total_cost
+budget_scenario,euclidean,,,,,,500.0,rosi,10,293.9662922177014,13.73864274724359,270.74550252899587,312.8648848027498,10,defined ROSI rows (security_cost > 0); undefined rows excluded,percent,100 * net_benefit / security_cost
+budget_scenario,euclidean,,,,,,500.0,budget_violation_frequency,10,0.2,,,,2,seeds with security cost above budget on test,fraction of seeds,seeds
+budget_scenario,euclidean,,,,,,1000.0,net_benefit,10,1652.7944483338003,357.1290415786835,1384.3779616265101,2420.3436761011862,10,seeds where the configuration is deployed,absolute net benefit over horizon N=16467,baseline_loss - total_cost
+budget_scenario,euclidean,,,,,,1000.0,rosi,10,203.8866792664541,47.498430635313035,141.36707524525227,269.2003561073014,10,defined ROSI rows (security_cost > 0); undefined rows excluded,percent,100 * net_benefit / security_cost
+budget_scenario,euclidean,,,,,,1000.0,budget_violation_frequency,10,0.3,,,,3,seeds with security cost above budget on test,fraction of seeds,seeds
+budget_scenario,euclidean,,,,,,2000.0,net_benefit,10,2112.6175681143973,311.69930139992056,1793.234339126293,2603.8193055891734,10,seeds where the configuration is deployed,absolute net benefit over horizon N=16467,baseline_loss - total_cost
+budget_scenario,euclidean,,,,,,2000.0,rosi,10,129.26086786693492,22.214662685173508,101.16441767460037,160.49641925709872,10,defined ROSI rows (security_cost > 0); undefined rows excluded,percent,100 * net_benefit / security_cost
+budget_scenario,euclidean,,,,,,2000.0,budget_violation_frequency,10,0.0,,,,0,seeds with security cost above budget on test,fraction of seeds,seeds
+budget_scenario,euclidean,,,,,,4000.0,net_benefit,10,2134.548772552231,300.10462157297655,1793.234339126293,2603.8193055891734,10,seeds where the configuration is deployed,absolute net benefit over horizon N=16467,baseline_loss - total_cost
+budget_scenario,euclidean,,,,,,4000.0,rosi,10,117.63197452290001,28.195946578550085,85.9924839687662,160.49641925709872,10,defined ROSI rows (security_cost > 0); undefined rows excluded,percent,100 * net_benefit / security_cost
+budget_scenario,euclidean,,,,,,4000.0,budget_violation_frequency,10,0.0,,,,0,seeds with security cost above budget on test,fraction of seeds,seeds
+budget_scenario,mahalanobis,,,,,,250.0,net_benefit,10,0.0,0.0,0.0,0.0,0,seeds where the configuration is deployed,absolute net benefit over horizon N=16467,baseline_loss - total_cost
+budget_scenario,mahalanobis,,,,,,250.0,rosi,0,,,,,0,defined ROSI rows (security_cost > 0); undefined rows excluded,percent,100 * net_benefit / security_cost
+budget_scenario,mahalanobis,,,,,,250.0,budget_violation_frequency,10,0.0,,,,0,seeds with security cost above budget on test,fraction of seeds,seeds
+budget_scenario,mahalanobis,,,,,,500.0,net_benefit,10,1518.651445881039,30.106045641704274,1444.6388671116529,1549.8916475584174,10,seeds where the configuration is deployed,absolute net benefit over horizon N=16467,baseline_loss - total_cost
+budget_scenario,mahalanobis,,,,,,500.0,rosi,10,307.7740436608186,7.510626831770559,294.50989225978844,319.254247263131,10,defined ROSI rows (security_cost > 0); undefined rows excluded,percent,100 * net_benefit / security_cost
+budget_scenario,mahalanobis,,,,,,500.0,budget_violation_frequency,10,0.4,,,,4,seeds with security cost above budget on test,fraction of seeds,seeds
+budget_scenario,mahalanobis,,,,,,1000.0,net_benefit,10,1850.5132302856516,390.03209480262797,1576.293766354972,2496.4695044905948,10,seeds where the configuration is deployed,absolute net benefit over horizon N=16467,baseline_loss - total_cost
+budget_scenario,mahalanobis,,,,,,1000.0,rosi,10,222.04259360407104,31.453534978438416,183.00552741092633,288.53660593422893,10,defined ROSI rows (security_cost > 0); undefined rows excluded,percent,100 * net_benefit / security_cost
+budget_scenario,mahalanobis,,,,,,1000.0,budget_violation_frequency,10,0.1,,,,1,seeds with security cost above budget on test,fraction of seeds,seeds
+budget_scenario,mahalanobis,,,,,,2000.0,net_benefit,10,2292.5531094959742,312.88145461918094,2021.7422555159937,2775.6113879900086,10,seeds where the configuration is deployed,absolute net benefit over horizon N=16467,baseline_loss - total_cost
+budget_scenario,mahalanobis,,,,,,2000.0,rosi,10,140.6448399015767,23.45051374915238,112.55982586855508,178.0810946271222,10,defined ROSI rows (security_cost > 0); undefined rows excluded,percent,100 * net_benefit / security_cost
+budget_scenario,mahalanobis,,,,,,2000.0,budget_violation_frequency,10,0.0,,,,0,seeds with security cost above budget on test,fraction of seeds,seeds
+budget_scenario,mahalanobis,,,,,,4000.0,net_benefit,10,2292.5531094959742,312.88145461918094,2021.7422555159937,2775.6113879900086,10,seeds where the configuration is deployed,absolute net benefit over horizon N=16467,baseline_loss - total_cost
+budget_scenario,mahalanobis,,,,,,4000.0,rosi,10,140.6448399015767,23.45051374915238,112.55982586855508,178.0810946271222,10,defined ROSI rows (security_cost > 0); undefined rows excluded,percent,100 * net_benefit / security_cost
+budget_scenario,mahalanobis,,,,,,4000.0,budget_violation_frequency,10,0.0,,,,0,seeds with security cost above budget on test,fraction of seeds,seeds
+paired_budget_change,euclidean,,,,,,4000.0,net_benefit_change_4000_minus_2000,10,21.93120443783364,46.73802260170838,0.0,130.34506496159156,3,seeds with positive net-benefit gain,absolute net benefit over horizon N=16467,seeds
+paired_budget_change,euclidean,,,,,,4000.0,identical_configuration_count,10,,,,,7,seeds where selected_m and radius are equal at B=2000 and B=4000,count,seeds
+paired_budget_change,mahalanobis,,,,,,4000.0,net_benefit_change_4000_minus_2000,10,0.0,0.0,0.0,0.0,0,seeds with positive net-benefit gain,absolute net benefit over horizon N=16467,seeds
+paired_budget_change,mahalanobis,,,,,,4000.0,identical_configuration_count,10,,,,,10,seeds where selected_m and radius are equal at B=2000 and B=4000,count,seeds
